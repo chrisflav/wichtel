@@ -1,0 +1,14 @@
+% A family Wichteln: households and couples apart, no repeats from the last two years,
+% the kids rather to grown-ups, and one big circle.
+
+forbid(G, R) :- household(G, H), household(R, H).
+forbid(G, R) :- partner(G, R).
+forbid(G, R) :- gave(G, R, Ago), Ago <= 2.
+
+kid(P) :- tag(P, kid).
+avoid(G, R, 2) :- kid(G), kid(R).
+
+% Oma always gives to the youngest.
+require(oma, emil).
+
+single_cycle.

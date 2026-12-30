@@ -1,0 +1,22 @@
+{
+  "host": "127.0.0.1",
+  "port": 8080,
+  "dbPath": "wichtel.db",
+  "staticDir": "static",
+  "publicOrigin": "https://wichtel.example.org",
+  "creationTokenHash": "sha-256 of the token printed by `wichtel new-token`",
+  "printLinks": false,
+  "searchSeconds": 10,
+  "email": {
+    "url": "smtps://smtp.example.org:465",
+    "from": "wichtel@example.org",
+    "fromName": "Wichtel",
+    "user": "wichtel@example.org",
+    "passwordFile": "/run/secrets/wichtel-smtp-password"
+  },
+  "zulip": {
+    "site": "https://zulip.example.org",
+    "botEmail": "wichtel-bot@zulip.example.org",
+    "apiKeyFile": "/run/secrets/wichtel-zulip-key"
+  }
+}

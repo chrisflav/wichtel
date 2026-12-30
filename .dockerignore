@@ -1,0 +1,6 @@
+.lake
+.git
+*.db
+*.db-shm
+*.db-wal
+config.json
