@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Read-only: the build and every dependency it fetches hold no token that can write. Actions are
+# pinned by commit.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      # Installs the toolchain from lean-toolchain, caches .lake, then runs `lake build` and
+      # `lake test` (the `test` executable: rules, solver, storage and API).
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
+        with:
+          test: true
+
+      # The server over HTTP, from the built binary.
+      - name: End-to-end test
+        run: scripts/e2e.sh
+
+      # The page's logic that runs without a page.
+      - name: Page tests
+        run: node --test tests/*.test.js
+
+      - name: Check the example rules file
+        run: .lake/build/bin/wichtel check examples/family.dl
